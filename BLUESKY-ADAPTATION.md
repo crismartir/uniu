@@ -21,6 +21,22 @@ amizades, chat protegido, moderação, privacidade e multi-instância.
 5. Validar visualmente desktop/mobile e comparar com o feed atual.
 6. Migrar publicação, comentários e reações Mimo somente após o smoke test.
 
+## Regra de ativação pública
+
+O domínio público não será trocado diretamente para a base Bluesky. A nova
+interface será ativada primeiro em ambiente separado, com inspeção visual e
+smoke test em cada etapa. Somente depois disso ocorrerá a promoção gradual:
+
+- etapa A: shell visual, paleta UNIU e logo;
+- etapa B: timeline e mídia;
+- etapa C: comunidades, comentários e moderação;
+- etapa D: reações Mimo e estados emocionais;
+- etapa E: perfis, compatibilidade e match recíproco;
+- etapa F: amizades e messenger protegido;
+- etapa G: inteligência, gamificação e jornadas de relacionamento.
+
+Em cada promoção, a versão congelada permanece disponível para rollback.
+
 ## Decisão
 
 Não copiar o repositório inteiro `bluesky-social/social-app` para dentro do UNIU.
