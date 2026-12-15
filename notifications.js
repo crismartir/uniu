@@ -2,7 +2,7 @@
   const token=localStorage.getItem('unio-token'),main=document.querySelector('main');
   if(!main||document.querySelector('#unio-notifications'))return;
   const style=document.createElement('style');
-  style.textContent='.notification-card{display:grid;gap:4px;margin:10px 0;padding:14px 16px;border:1px solid #ded6cf;border-radius:14px;background:#fff}.notification-card strong{font-weight:800}.notification-card span{color:#68736d;font-size:13px}.notification-empty{margin-top:18px;padding:18px;border:1px dashed #ded6cf;border-radius:14px;color:#68736d}.notification-error{border-color:#9b3d5d;color:#9b3d5d}';
+  style.textContent='.notification-card{display:grid;gap:4px;margin:10px 0;padding:14px 16px;border:1px solid var(--border,#ded6cf);border-radius:14px;background:var(--surface,#fff);color:var(--ink,#191719)}.notification-card strong{font-weight:800}.notification-card a{color:inherit;text-decoration:none}.notification-card a:hover,.notification-card a:focus-visible{text-decoration:underline}.notification-card span{color:var(--muted,#68736d);font-size:13px}.notification-empty{margin-top:18px;padding:18px;border:1px dashed var(--border,#ded6cf);border-radius:14px;color:var(--muted,#68736d)}.notification-error{border-color:#9b3d5d;color:#9b3d5d}';
   document.head.append(style);
   const box=document.createElement('section');box.id='unio-notifications';
   box.innerHTML='<div class="eyebrow">Área privada · histórico</div><h2>Notificações</h2><p>O Mimo reúne aqui reações, respostas e conexões.</p><div id="notification-list"></div>';
