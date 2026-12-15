@@ -1,7 +1,9 @@
 (()=>{
+  if(!document.querySelector('#mobile-layout-fixes')){const s=document.createElement('style');s.id='mobile-layout-fixes';s.textContent='@media(max-width:680px){.nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:10px!important;overflow:visible!important}.nav a{min-width:0!important;white-space:normal!important;text-align:left!important;padding:10px 8px!important;line-height:1.25!important;font-size:13px!important}.layout{display:block!important}.side{margin-top:12px!important}.top{padding-inline:14px!important}}';document.head.append(s)}
   if(!document.querySelector('#route-layout-fixes')){const s=document.createElement('style');s.id='route-layout-fixes';s.textContent='body[data-route="conversas"] main> :not(.headline):not(#unio-messenger),body[data-route="notificacoes"] main> :not(.headline):not(#unio-notifications),body[data-route="conversas"] main>.headline,body[data-route="notificacoes"] main>.headline{display:none!important}';document.head.append(s)}
   const route=()=>location.hash||'#descobrir';
   if(!document.querySelector('#profile-communities-script')){const s=document.createElement('script');s.id='profile-communities-script';s.src='/profile-communities.js';document.head.append(s)}
+  if(!document.querySelector('#feed-profile-links-script')){const s=document.createElement('script');s.id='feed-profile-links-script';s.src='/feed-profile-links.js';document.head.append(s)}
   const hide=(selector,yes)=>{document.querySelectorAll(selector).forEach(x=>x.style.display=yes?'none':'');};
   const removeLegacyFeed=()=>document.querySelectorAll('#post-form,#feed-list').forEach(node=>node.closest('section')?.remove());
   const legacyObserver=new MutationObserver(removeLegacyFeed);
