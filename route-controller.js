@@ -1,6 +1,7 @@
 (()=>{
   if(!document.querySelector('#route-layout-fixes')){const s=document.createElement('style');s.id='route-layout-fixes';s.textContent='body[data-route="conversas"] main> :not(.headline):not(#unio-messenger),body[data-route="notificacoes"] main> :not(.headline):not(#unio-notifications),body[data-route="conversas"] main>.headline,body[data-route="notificacoes"] main>.headline{display:none!important}';document.head.append(s)}
   const route=()=>location.hash||'#descobrir';
+  if(!document.querySelector('#profile-communities-script')){const s=document.createElement('script');s.id='profile-communities-script';s.src='/profile-communities.js';document.head.append(s)}
   const hide=(selector,yes)=>{document.querySelectorAll(selector).forEach(x=>x.style.display=yes?'none':'');};
   const removeLegacyFeed=()=>document.querySelectorAll('#post-form,#feed-list').forEach(node=>node.closest('section')?.remove());
   const legacyObserver=new MutationObserver(removeLegacyFeed);
@@ -22,6 +23,7 @@
     hide('#unio-messenger',r!=='#conversas');
     hide('#unio-notifications',r!=='#notificacoes');
     hide('#unio-profile-media',r!=='#perfil');
+    hide('#unio-profile-communities',r!=='#perfil');
     hide('#unio-communities',r!=='#comunidades');
     hide('.demo-note',r!=='#descobrir');
     const demoNote=document.querySelector('.demo-note');if(demoNote)demoNote.textContent='Perfis de demonstração para explorar a experiência. Não são usuários reais.';
