@@ -1,0 +1,1 @@
+(()=>{const move=()=>{const card=document.querySelector('#unio-profile-calibration'),main=document.querySelector('main'),active=location.hash==='#perfil';if(card){card.style.display=active?'':'none';if(active&&main&&card.parentElement!==main)main.appendChild(card)}};setTimeout(move,300);setInterval(move,700);addEventListener('hashchange',move)})();

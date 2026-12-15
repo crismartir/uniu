@@ -7,6 +7,8 @@
   if(!document.querySelector('#feed-profile-links-script')){const s=document.createElement('script');s.id='feed-profile-links-script';s.src='/feed-profile-links.js';document.head.append(s)}
   if(!document.querySelector('#feed-comment-links-script')){const s=document.createElement('script');s.id='feed-comment-links-script';s.src='/feed-comment-links.js';document.head.append(s)}
   if(!document.querySelector('#notification-links-script')){const s=document.createElement('script');s.id='notification-links-script';s.src='/notification-links.js';document.head.append(s)}
+  if(!document.querySelector('#profile-calibration-script')){const s=document.createElement('script');s.id='profile-calibration-script';s.src='/profile-calibration.js';document.head.append(s)}
+  if(!document.querySelector('#profile-calibration-placement-script')){const s=document.createElement('script');s.id='profile-calibration-placement-script';s.src='/profile-calibration-placement.js';document.head.append(s)}
   const hide=(selector,yes)=>{document.querySelectorAll(selector).forEach(x=>x.style.display=yes?'none':'');};
   const removeLegacyFeed=()=>document.querySelectorAll('#post-form,#feed-list').forEach(node=>node.closest('section')?.remove());
   const legacyObserver=new MutationObserver(removeLegacyFeed);
@@ -29,6 +31,7 @@
     hide('#unio-notifications',r!=='#notificacoes');
     hide('#unio-profile-media',r!=='#perfil');
     hide('#unio-profile-communities',r!=='#perfil');
+    hide('#unio-profile-calibration',r!=='#perfil');
     hide('#unio-communities',r!=='#comunidades');
     hide('.demo-note',r!=='#descobrir');
     const demoNote=document.querySelector('.demo-note');if(demoNote)demoNote.textContent='Perfis de demonstração para explorar a experiência. Não são usuários reais.';
