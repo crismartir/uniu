@@ -30,6 +30,8 @@
     hide('#unio-messenger',r!=='#conversas');
     hide('#unio-notifications',r!=='#notificacoes');
     hide('#unio-profile-media',r!=='#perfil');
+    hide('#unio-profile-summary',r!=='#perfil');
+    hide('[data-mimo-progress]',r==='#perfil');
     hide('#unio-profile-communities',r!=='#perfil');
     hide('#unio-profile-calibration',r!=='#perfil');
     hide('#unio-communities',r!=='#comunidades');
