@@ -65,6 +65,6 @@
   // desnecessário e podia provocar instabilidade em sessões longas.
   setTimeout(apply,500);
   setTimeout(apply,1500);
-  setInterval(()=>{if(route()!=='#descobrir')apply()},1000);
+  setInterval(()=>{if(route()!=='#descobrir')apply();hide('#unio-profile-calibration',route()!=='#perfil');hide('#unio-profile-communities',route()!=='#perfil')},300);
   setInterval(()=>{if(route()!=='#comunidades')return;document.querySelectorAll('#unio-communities article').forEach(article=>{const title=article.querySelector('strong'),id=article.querySelector('[data-community-join]')?.dataset.communityJoin;if(title&&id&&!title.closest('a')){const link=document.createElement('a');link.href='/community/'+id;link.textContent=title.textContent;link.style.cssText='display:block;margin-top:6px;color:var(--ink);font-weight:800;text-decoration:none';title.replaceWith(link)}})},1000);
 })();
