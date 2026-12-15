@@ -6,6 +6,7 @@
   if(!document.querySelector('#profile-communities-script')){const s=document.createElement('script');s.id='profile-communities-script';s.src='/profile-communities.js';document.head.append(s)}
   if(!document.querySelector('#feed-profile-links-script')){const s=document.createElement('script');s.id='feed-profile-links-script';s.src='/feed-profile-links.js';document.head.append(s)}
   if(!document.querySelector('#feed-comment-links-script')){const s=document.createElement('script');s.id='feed-comment-links-script';s.src='/feed-comment-links.js';document.head.append(s)}
+  if(!document.querySelector('#notification-links-script')){const s=document.createElement('script');s.id='notification-links-script';s.src='/notification-links.js';document.head.append(s)}
   const hide=(selector,yes)=>{document.querySelectorAll(selector).forEach(x=>x.style.display=yes?'none':'');};
   const removeLegacyFeed=()=>document.querySelectorAll('#post-form,#feed-list').forEach(node=>node.closest('section')?.remove());
   const legacyObserver=new MutationObserver(removeLegacyFeed);

@@ -213,6 +213,7 @@ const server=http.createServer((req,res)=>{
   if(req.url==='/profile-communities.js')return serve(res,'profile-communities.js','application/javascript; charset=utf-8');
   if(req.url==='/feed-profile-links.js')return serve(res,'feed-profile-links.js','application/javascript; charset=utf-8');
   if(req.url==='/feed-comment-links.js')return serve(res,'feed-comment-links.js','application/javascript; charset=utf-8');
+  if(req.url==='/notification-links.js')return serve(res,'notification-links.js','application/javascript; charset=utf-8');
   if(req.url==='/profile-like.js')return serve(res,'profile-like.js','application/javascript; charset=utf-8');
   if(req.url==='/messenger.js')return serve(res,'messenger.js','application/javascript; charset=utf-8');
   if(req.url.startsWith('/notifications.js'))return serve(res,'notifications.js','application/javascript; charset=utf-8');
