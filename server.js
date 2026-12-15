@@ -92,6 +92,7 @@ const demoPostTexts=[
 ];
 const demoAuthors=['Rafael','Clara','André','Marina','Caio','Nina','Davi','Bia','Hugo','Sofia','Miguel','Ari','Helena','Bruno','Maya','Lucas','Noa','Gabriel','Isabela','Thiago','Renata','Yuri','Sam','Elisa','João','Lia','Tomás','Yasmin','Rafael','Clara'];
 let demoBatchChanged=false;
+if(store.posts.some(item=>item.demoBatch==='master-v1')){const purposeIds=new Set(store.posts.filter(item=>item.demoBatch==='purpose-v1').map(item=>item.id));store.posts=store.posts.filter(item=>item.demoBatch!=='purpose-v1');store.reactions=store.reactions.filter(item=>!purposeIds.has(item.postId));demoBatchChanged=true;demoPostTexts.splice(0)}
 for(let i=0;i<demoPostTexts.length;i++){
   const id=900100+i;
   let post=store.posts.find(item=>item.id===id&&item.demoBatch==='purpose-v1');
@@ -211,6 +212,7 @@ const server=http.createServer((req,res)=>{
   if(req.url==='/profile-media-responsive.js')return serve(res,'profile-media-responsive.js','application/javascript; charset=utf-8');
   if(req.url==='/profile-communities.js')return serve(res,'profile-communities.js','application/javascript; charset=utf-8');
   if(req.url==='/feed-profile-links.js')return serve(res,'feed-profile-links.js','application/javascript; charset=utf-8');
+  if(req.url==='/feed-comment-links.js')return serve(res,'feed-comment-links.js','application/javascript; charset=utf-8');
   if(req.url==='/profile-like.js')return serve(res,'profile-like.js','application/javascript; charset=utf-8');
   if(req.url==='/messenger.js')return serve(res,'messenger.js','application/javascript; charset=utf-8');
   if(req.url.startsWith('/notifications.js'))return serve(res,'notifications.js','application/javascript; charset=utf-8');
