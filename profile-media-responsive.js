@@ -1,0 +1,1 @@
+(()=>{const move=()=>{const panel=document.querySelector('#unio-profile-media'),main=document.querySelector('main');if(panel&&main&&!main.contains(panel)){panel.style.display='block';panel.style.margin='0 0 18px';main.prepend(panel)}};move();new MutationObserver(move).observe(document.body,{childList:true,subtree:true})})()

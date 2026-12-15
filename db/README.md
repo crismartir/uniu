@@ -4,10 +4,11 @@ Este diretório contém o schema aditivo planejado para PostgreSQL. A aplicaçã
 
 ## Ordem
 
-1. Executar `migrations/001_social_core.sql` em um banco de staging.
+1. Executar `migrations/001_social_core.sql` e depois `migrations/002_media_and_profile_likes.sql` em um banco de staging.
 2. Criar o tenant padrão e associar usuários existentes por uma migração de dados separada.
 3. Conferir contagens de usuários, comunidades, posts, comentários e reações.
-4. Somente após a validação, implementar o adapter de repositórios e migrar as rotas gradualmente.
+4. Conferir também curtidas recíprocas de perfis, catálogo de reações customizadas e chaves de armazenamento de fotos.
+5. Somente após a validação, implementar o adapter de repositórios e migrar as rotas gradualmente.
 
 ## Guard de amizade
 

@@ -19,6 +19,7 @@
 ## Demonstrativo, não produção
 
 - Armazenamento atual em `data.json`.
+- Verificação de 24/11/2026: o nome `SUPABASE_URL` disponível no cofre resolve para o host interno `supabase-kong`, que não é resolvível a partir deste ambiente; o Docker Desktop local também não está disponível. Nenhuma migração foi executada com base nessa configuração.
 - Sessões e rate limiting em memória/local.
 - `devToken` para fluxos de e-mail.
 - Trial sem cobrança financeira.

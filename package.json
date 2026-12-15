@@ -3,6 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "description": "Demo independente de conexões e relacionamento",
-  "scripts": {"start":"node server.js","test":"node test.js"},
+  "scripts": {"start":"node server.js","test":"node test.js","seed:demo":"node scripts/seed-demo.js"},
   "engines": {"node":">=18"}
 }

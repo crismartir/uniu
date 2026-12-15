@@ -1,4 +1,5 @@
 (()=>{
+  if(!document.querySelector('#route-layout-fixes')){const s=document.createElement('style');s.id='route-layout-fixes';s.textContent='body[data-route="conversas"] main> :not(.headline):not(#unio-messenger),body[data-route="notificacoes"] main> :not(.headline):not(#unio-notifications),body[data-route="conversas"] main>.headline,body[data-route="notificacoes"] main>.headline{display:none!important}';document.head.append(s)}
   const route=()=>location.hash||'#descobrir';
   const hide=(selector,yes)=>{document.querySelectorAll(selector).forEach(x=>x.style.display=yes?'none':'');};
   const removeLegacyFeed=()=>document.querySelectorAll('#post-form,#feed-list').forEach(node=>node.closest('section')?.remove());
@@ -7,6 +8,8 @@
   removeLegacyFeed();
   const apply=()=>{
     const r=route();
+    const nav=document.querySelector('.nav');if(nav&&!nav.querySelector('[href="app.html#notificacoes"]')){const a=document.createElement('a');a.href='app.html#notificacoes';a.textContent='Notificações';nav.append(a)}if(nav&&!nav.querySelector('[href="app.html#comunidades"]')){const a=document.createElement('a');a.href='app.html#comunidades';a.textContent='Comunidades';nav.append(a)}
+    document.body.dataset.route=r.slice(1);
     document.querySelectorAll('.nav a').forEach(link=>{
       const href=link.getAttribute('href')||'';
       const target=href.includes('#')?href.slice(href.indexOf('#')):'#descobrir';
@@ -17,8 +20,15 @@
     hide('#unio-feed-interactions',r!=='#feed');
     hide('#unio-friendships',r!=='#feed');
     hide('#unio-messenger',r!=='#conversas');
+    hide('#unio-notifications',r!=='#notificacoes');
+    hide('#unio-profile-media',r!=='#perfil');
+    hide('#unio-communities',r!=='#comunidades');
+    hide('.demo-note',r!=='#descobrir');
+    const demoNote=document.querySelector('.demo-note');if(demoNote)demoNote.textContent='Perfis de demonstração para explorar a experiência. Não são usuários reais.';
+    hide('.headline',r!=='#descobrir');
     hide('#unio-intelligence',r!=='#descobrir');
     hide('#mimo-entry',r!=='#descobrir');
+    if(r==='#conversas'||r==='#notificacoes'){const keep=r==='#conversas'?'unio-messenger':'unio-notifications';document.querySelectorAll('main>*').forEach(x=>{if(x.id!==keep)x.style.display='none'});document.querySelectorAll('main h1,main h2').forEach(x=>{if(!x.closest('#'+keep))x.closest('.headline')?.style.setProperty('display','none','important')});document.querySelectorAll('.eyebrow,h1,h2').forEach(x=>{if(!x.closest('#'+keep)&&(/Área privada · descobrir|Pessoas com interesses próximos/i.test(x.textContent)))x.style.display='none'})}
     document.querySelectorAll('#post-form,#feed-list').forEach(node=>{const original=node.closest('section');if(original)original.remove();});
     const heading=document.querySelector('.headline h1');
     const eyebrow=document.querySelector('.headline .eyebrow');
@@ -29,6 +39,7 @@
         '#conversas':['Conversas com reciprocidade','Área privada · mensagens'],
         '#experiencias':['Escolha como quer viver o unio','Área privada · experiências'],
         '#perfil':['Seu perfil, no seu ritmo','Área privada · perfil']
+        ,'#comunidades':['Comunidades para conversar com intenção','Área privada · comunidades']
       }[r]||['Pessoas com interesses próximos','Área privada · descobrir'];
       heading.textContent=copy[0];eyebrow.textContent=copy[1];
     }
@@ -43,4 +54,7 @@
   // segunda aplicação atrasada é suficiente; observer contínuo gerava custo
   // desnecessário e podia provocar instabilidade em sessões longas.
   setTimeout(apply,500);
+  setTimeout(apply,1500);
+  setInterval(()=>{if(route()!=='#descobrir')apply()},1000);
+  setInterval(()=>{if(route()!=='#comunidades')return;document.querySelectorAll('#unio-communities article').forEach(article=>{const title=article.querySelector('strong'),id=article.querySelector('[data-community-join]')?.dataset.communityJoin;if(title&&id&&!title.closest('a')){const link=document.createElement('a');link.href='/community/'+id;link.textContent=title.textContent;link.style.cssText='display:block;margin-top:6px;color:var(--ink);font-weight:800;text-decoration:none';title.replaceWith(link)}})},1000);
 })();
